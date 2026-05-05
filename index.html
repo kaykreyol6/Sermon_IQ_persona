@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SermonIQ — User Persona: Pastor Marcus Thompson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#1a1510;
+  --ink2:#3d3528;
+  --ink3:#7a6e60;
+  --ink4:#b0a490;
+  --gold:#b8840e;
+  --gold2:#d4a030;
+  --gold3:#e8c060;
+  --gold-light:#fdf6e8;
+  --gold-mid:#f5e4b8;
+  --page:#faf7f0;
+  --page2:#f3ede0;
+  --page3:#ede4ce;
+  --white:#ffffff;
+  --border:#ddd0b4;
+  --border2:#c8b890;
+  --red:#8b2020;
+  --green:#1a5c30;
+  --blue:#1a3a6e;
+}
+html{background:var(--page);color:var(--ink)}
+body{font-family:'Outfit',sans-serif;max-width:900px;margin:0 auto;padding:40px 32px 60px;background:var(--page)}
+
+/* ── MASTHEAD ── */
+.masthead{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:32px}
+.masthead-left{display:flex;align-items:center;gap:14px}
+.logo-mark{display:flex;align-items:center;justify-content:center;width:40px;height:40px;position:relative;flex-shrink:0}
+.logo-mark::before{content:'';position:absolute;width:4px;height:38px;background:linear-gradient(180deg,var(--gold),var(--gold2));border-radius:2px}
+.logo-mark::after{content:'';position:absolute;width:26px;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;top:9px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.brand span{color:var(--gold)}
+.masthead-meta{text-align:right}
+.meta-doc{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink4);font-weight:500}
+.meta-version{font-size:11px;color:var(--ink3);margin-top:2px;font-family:'Courier Prime',monospace}
+
+/* ── HERO ROW ── */
+.hero-row{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;margin-bottom:32px;padding:24px;background:var(--white);border:1px solid var(--border);border-radius:4px;position:relative;overflow:hidden}
+.hero-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold),var(--gold2))}
+
+/* Avatar */
+.avatar-wrap{text-align:center;flex-shrink:0}
+.avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(145deg,#2a1e0a,#1a1208);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;position:relative}
+.avatar-initials{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold2)}
+.avatar-ring{position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(184,132,14,.3)}
+.av-name{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3}
+.av-title{font-size:10px;color:var(--ink4);text-align:center;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+
+/* Identity grid */
+.identity{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.id-block{padding:10px 14px;border-right:1px solid var(--border)}
+.id-block:last-child{border-right:none}
+.id-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);font-weight:600;margin-bottom:4px}
+.id-value{font-size:14px;font-weight:500;color:var(--ink);line-height:1.4}
+.id-sub{font-size:11px;color:var(--ink3);margin-top:2px;font-weight:300}
+.id-row2{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border)}
+
+/* ── SECTION HEADERS ── */
+.section{margin-bottom:24px}
+.sec-head{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec-head::before{content:'';width:18px;height:2px;background:var(--gold);flex-shrink:0}
+
+/* ── QUOTE ── */
+.pull-quote{background:var(--gold-light);border-left:3px solid var(--gold);padding:16px 20px;margin-bottom:24px;position:relative}
+.pull-quote::before{content:'\201C';font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--gold-mid);position:absolute;top:4px;left:12px;line-height:1}
+.pq-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--ink);line-height:1.6;padding-left:36px}
+.pq-attr{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.06em;margin-top:8px;padding-left:36px}
+
+/* ── TWO-COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px}
+
+/* ── PAIN / GAIN CARDS ── */
+.pg-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:16px;position:relative;overflow:hidden}
+.pg-card.pain{border-top:3px solid var(--red)}
+.pg-card.gain{border-top:3px solid var(--green)}
+.pg-card-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.pain .pg-card-label{color:var(--red)}
+.gain .pg-card-label{color:var(--green)}
+.pg-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:12px;color:var(--ink2);line-height:1.6}
+.pg-item:last-child{margin-bottom:0}
+.pg-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.pain .pg-dot{background:var(--red)}
+.gain .pg-dot{background:var(--green)}
+
+/* ── MOTIVATION BARS ── */
+.mot-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.mot-label{font-size:12px;color:var(--ink2);width:180px;flex-shrink:0;font-weight:400}
+.mot-track{flex:1;height:5px;background:var(--page3);border-radius:3px;overflow:hidden}
+.mot-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.mot-val{font-size:11px;color:var(--gold);font-family:'Courier Prime',monospace;font-weight:700;width:30px;text-align:right}
+
+/* ── JOURNEY STRIP ── */
+.journey{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:20px;margin-bottom:24px}
+.journey-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;margin-top:14px}
+.journey-steps::before{content:'';position:absolute;top:22px;left:8%;right:8%;height:1px;background:var(--border2)}
+.j-step{text-align:center;padding:0 4px;position:relative}
+.j-node{width:44px;height:44px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:16px;border:1.5px solid var(--border);background:var(--white);position:relative;z-index:1}
+.j-step.active .j-node{background:var(--gold-light);border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,132,14,.15)}
+.j-step.crisis .j-node{background:#fff0f0;border-color:var(--red)}
+.j-step.success .j-node{background:#f0fff4;border-color:var(--green)}
+.j-label{font-size:10px;color:var(--ink3);line-height:1.4;font-weight:400}
+.j-step.active .j-label{color:var(--gold);font-weight:600}
+.j-step.crisis .j-label{color:var(--red)}
+.j-step.success .j-label{color:var(--green);font-weight:600}
+.j-emotion{font-size:9px;color:var(--ink4);margin-top:3px;font-style:italic}
+
+/* ── SCENARIO BOX ── */
+.scenario{background:var(--gold-light);border:1px solid var(--gold-mid);border-radius:4px;padding:18px 20px;margin-bottom:24px}
+.scenario-time{font-family:'Courier Prime',monospace;font-size:10px;color:var(--gold);font-weight:700;letter-spacing:.1em;margin-bottom:8px}
+.scenario-text{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ink);line-height:1.75;font-style:italic}
+
+/* ── TECH PROFILE ── */
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.tech-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:12px 14px;text-align:center}
+.tech-icon{font-size:20px;margin-bottom:6px}
+.tech-name{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.tech-comfort{font-size:10px;color:var(--ink4)}
+.comfort-bar{height:3px;background:var(--page3);border-radius:2px;margin-top:6px;overflow:hidden}
+.comfort-fill{height:100%;border-radius:2px;background:var(--gold)}
+
+/* ── DESIGN IMPLICATIONS ── */
+.impl-list{display:flex;flex-direction:column;gap:8px}
+.impl-item{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start;padding:11px 14px;background:var(--white);border:1px solid var(--border);border-radius:4px}
+.impl-num{font-family:'Courier Prime',monospace;font-size:10px;font-weight:700;color:var(--gold);margin-top:2px}
+.impl-text{font-size:12px;color:var(--ink2);line-height:1.6}
+.impl-text strong{color:var(--ink);font-weight:600}
+
+/* ── TAG PILLS ── */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:10px;padding:3px 9px;border-radius:100px;font-weight:500;letter-spacing:.04em}
+.tag-gold{background:var(--gold-mid);color:var(--gold);border:1px solid var(--gold3)}
+.tag-ink{background:var(--page2);color:var(--ink2);border:1px solid var(--border)}
+.tag-blue{background:#e8f0fc;color:var(--blue);border:1px solid #c0d0f0}
+
+/* ── PERSONALITY ── */
+.trait-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.trait{padding:10px 14px;background:var(--white);border:1px solid var(--border);border-radius:4px}
+.trait-name{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.trait-desc{font-size:11px;color:var(--ink3);line-height:1.5;font-weight:300}
+
+/* ── FOOTER ── */
+.doc-footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.df-note{font-size:10px;color:var(--ink4);font-family:'Courier Prime',monospace}
+.df-brand{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-left">
+    <div class="logo-mark"></div>
+    <div class="brand">Sermon<span>IQ</span></div>
+  </div>
+  <div class="masthead-meta">
+    <div class="meta-doc">Primary User Persona — Document 1 of 1</div>
+    <div class="meta-version">persona-v1.0 · April 2026 · Ministry Intelligence Platform</div>
+  </div>
+</div>
+
+<!-- PULL QUOTE -->
+<div class="pull-quote">
+  <div class="pq-text">"I've been preaching for 22 years and I still can't always tell if a message is landing. I feel it — but I can never prove it. I just want to know what God is doing in the room."</div>
+  <div class="pq-attr">— Pastor Marcus Thompson · Grace Fellowship Church · Brooklyn, NY</div>
+</div>
+
+<!-- HERO ROW -->
+<div class="hero-row">
+  <div class="avatar-wrap">
+    <div class="avatar">
+      <div class="avatar-ring"></div>
+      <div class="avatar-initials">MT</div>
+    </div>
+    <div class="av-name">Pastor Marcus<br>Thompson</div>
+    <div class="av-title">Primary Persona</div>
+  </div>
+  <div>
+    <div class="identity">
+      <div class="id-block">
+        <div class="id-label">Age</div>
+        <div class="id-value">52 years old</div>
+        <div class="id-sub">Born in Crown Heights, Brooklyn</div>
+      </div>
+      <div class="id-block">
+        <div class="id-label">Role</div>
+        <div class="id-value">Lead Pastor</div>
+        <div class="id-sub">22 years in ministry</div>
+      </div>
+      <div class="id-block">
+        <div class="id-label">Church</div>
+        <div class="id-value">Grace Fellowship</div>
+        <div class="id-sub">Baptist · Crown Heights, Brooklyn</div>
+      </div>
+    </div>
+    <div class="id-row2">
+      <div class="id-block">
+        <div class="id-label">Congregation</div>
+        <div class="id-value">340 members</div>
+        <div class="id-sub">Mostly Black &amp; Caribbean</div>
+      </div>
+      <div class="id-block">
+        <div class="id-label">Services</div>
+        <div class="id-value">3× per week</div>
+        <div class="id-sub">Sun AM, Sun PM, Wed night</div>
+      </div>
+      <div class="id-block">
+        <div class="id-label">Tech comfort</div>
+        <div class="id-value">Moderate</div>
+        <div class="id-sub">Uses iPad, cautious of new tools</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BACKGROUND -->
+<div class="section">
+  <div class="sec-head">Background</div>
+  <div style="font-size:14px;color:var(--ink2);line-height:1.85;font-weight:300">
+    Marcus grew up in Crown Heights and never left. He was ordained at 30 after a decade as a youth minister and took over Grace Fellowship when the founding pastor retired in 2018. The congregation is multigenerational — grandmothers who have attended for 40 years sit beside young professionals who found the church through Instagram. He preaches three times a week and writes every sermon by hand in a leather notebook before typing it up. He is deeply respected in the community but privately carries the weight of wondering whether his messages are truly reaching people or whether they're simply being politely received. His wife Donna manages church operations. He has two adult children. He drinks his coffee black, arrives at the church by 7am on Sundays, and has never taken a full vacation without checking in on the congregation.
+  </div>
+  <div class="tags" style="margin-top:12px">
+    <span class="tag tag-gold">Brooklyn native</span>
+    <span class="tag tag-gold">22 yrs ministry</span>
+    <span class="tag tag-ink">Multigenerational church</span>
+    <span class="tag tag-ink">Handwrites sermons</span>
+    <span class="tag tag-ink">Community anchor</span>
+    <span class="tag tag-blue">Early majority tech adopter</span>
+  </div>
+</div>
+
+<!-- PAINS & GAINS -->
+<div class="section">
+  <div class="sec-head">Pains &amp; gains</div>
+  <div class="two-col">
+    <div class="pg-card pain">
+      <div class="pg-card-label">Pain points</div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Preaches on intuition alone — no data to confirm what's working or why certain messages land harder than others</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Loses track of verses he wants to reference mid-sermon when the Spirit takes him in a different direction</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Can't tell if younger members (25–35) are disengaging until they stop attending entirely</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Spends 8–10 hours preparing each sermon with no feedback loop to improve the next one</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Tried a meeting transcription app last Easter — it crashed mid-service and embarrassed him in front of the congregation</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Feels pressure to modernize but fears technology will make the ministry feel transactional</div></div>
+    </div>
+    <div class="pg-card gain">
+      <div class="pg-card-label">Goals &amp; gains</div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Wants to know which sermon moments moved people — not to perform, but to serve them better</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Hopes to build a 52-week calendar that reflects what his specific congregation actually needs spiritually</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Wants scripture to surface in the moment — not to replace his knowledge, but to confirm and extend it</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Desires a tool that feels like a ministry partner, not a surveillance system</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Hopes to pass structured sermon data and insights to associate ministers he is training</div></div>
+      <div class="pg-item"><div class="pg-dot"></div><div>Wants confidence that technology won't distract or fail him in the moment of ministry</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MOTIVATIONS -->
+<div class="section">
+  <div class="sec-head">Motivations &amp; values</div>
+  <div style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:18px 20px">
+    <div class="mot-row"><div class="mot-label">Congregational impact</div><div class="mot-track"><div class="mot-fill" style="width:98%"></div></div><div class="mot-val">98</div></div>
+    <div class="mot-row"><div class="mot-label">Spiritual authenticity</div><div class="mot-track"><div class="mot-fill" style="width:95%"></div></div><div class="mot-val">95</div></div>
+    <div class="mot-row"><div class="mot-label">Community rootedness</div><div class="mot-track"><div class="mot-fill" style="width:92%"></div></div><div class="mot-val">92</div></div>
+    <div class="mot-row"><div class="mot-label">Personal growth as pastor</div><div class="mot-track"><div class="mot-fill" style="width:85%"></div></div><div class="mot-val">85</div></div>
+    <div class="mot-row"><div class="mot-label">Ministry longevity &amp; succession</div><div class="mot-track"><div class="mot-fill" style="width:78%"></div></div><div class="mot-val">78</div></div>
+    <div class="mot-row"><div class="mot-label">Technological modernization</div><div class="mot-track"><div class="mot-fill" style="width:42%"></div></div><div class="mot-val">42</div></div>
+    <div class="mot-row" style="margin-bottom:0"><div class="mot-label">Cost efficiency</div><div class="mot-track"><div class="mot-fill" style="width:35%"></div></div><div class="mot-val">35</div></div>
+  </div>
+</div>
+
+<!-- PERSONALITY -->
+<div class="section">
+  <div class="sec-head">Personality traits</div>
+  <div class="trait-grid">
+    <div class="trait">
+      <div class="trait-name">Deeply relational</div>
+      <div class="trait-desc">Knows most congregation members by name and family history. Decisions run through "how does this affect my people" before anything else.</div>
+    </div>
+    <div class="trait">
+      <div class="trait-name">Cautiously curious</div>
+      <div class="trait-desc">Interested in new ideas but slow to commit. Needs to see something working before he trusts it. The Easter app crash made him more cautious.</div>
+    </div>
+    <div class="trait">
+      <div class="trait-name">Self-critical perfectionist</div>
+      <div class="trait-desc">Replays sermons in his head for days after delivery. Remembers the moments that fell flat more clearly than the ones that soared.</div>
+    </div>
+    <div class="trait">
+      <div class="trait-name">Theologically precise</div>
+      <div class="trait-desc">Won't use a verse out of context. Needs SermonIQ's suggestions to be exegetically sound, not just keyword-matched. Wrong verses would erode trust immediately.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TECHNOLOGY PROFILE -->
+<div class="section">
+  <div class="sec-head">Technology profile</div>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-icon">📱</div>
+      <div class="tech-name">iPad Pro</div>
+      <div class="tech-comfort">Uses daily for notes</div>
+      <div class="comfort-bar"><div class="comfort-fill" style="width:80%"></div></div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">📺</div>
+      <div class="tech-name">Streaming / Live</div>
+      <div class="tech-comfort">YouTube livestream</div>
+      <div class="comfort-bar"><div class="comfort-fill" style="width:65%"></div></div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">✉️</div>
+      <div class="tech-name">Email &amp; texting</div>
+      <div class="tech-comfort">Primary comms</div>
+      <div class="comfort-bar"><div class="comfort-fill" style="width:90%"></div></div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-icon">📊</div>
+      <div class="tech-name">Analytics tools</div>
+      <div class="tech-comfort">No prior experience</div>
+      <div class="comfort-bar"><div class="comfort-fill" style="width:10%"></div></div>
+    </div>
+  </div>
+  <div style="font-size:12px;color:var(--ink3);line-height:1.7;padding:12px 14px;background:var(--white);border:1px solid var(--border);border-radius:4px">
+    Marcus uses his iPad for sermon notes and follows along with a printed outline at the pulpit. He checks email once in the morning and once at night. He has a church YouTube channel managed by a volunteer. He has never used any analytics software and the word "dashboard" carries no intuitive meaning for him — it will need to be introduced through the lens of what it tells him about his congregation, not what data it displays.
+  </div>
+</div>
+
+<!-- SCENARIO -->
+<div class="section">
+  <div class="sec-head">A day in Marcus's life — Sunday morning</div>
+  <div class="scenario">
+    <div class="scenario-time">SUN · 07:04 AM · GRACE FELLOWSHIP CHURCH · CROWN HEIGHTS</div>
+    <div class="scenario-text">Marcus arrives two hours before the 9am service. He sits in the front pew with his leather notebook and reads over the sermon he has been refining since Tuesday. At 8:15 his associate minister arrives and they pray together. By 8:45 the deacons are setting up. Marcus clips the lapel mic and does a sound check. He opens the SermonIQ tablet on the lectern — it takes 30 seconds to connect. The engagement screen is simple: a single meter and four keyword counters. He does not read it during the sermon. But at 10:58, mid-message on grace, he glances down and sees the Amen counter at 34 and a verse suggestion glowing gold — Romans 5:8. He had planned to close with John 3:16. He pauses, quotes Romans 5:8 instead, and the room responds with a wave of Alleluias he has not heard in months. After the service, sitting alone in his office, he opens the analytics report and reads it the way he used to read handwritten feedback letters. For the first time in 22 years, he has a record of what God did in that room.</div>
+  </div>
+</div>
+
+<!-- USER JOURNEY -->
+<div class="section">
+  <div class="sec-head">User journey — first 30 days</div>
+  <div class="journey">
+    <div class="journey-steps">
+      <div class="j-step">
+        <div class="j-node">👂</div>
+        <div class="j-label">Hears about SermonIQ from a pastor friend</div>
+        <div class="j-emotion">Curious, skeptical</div>
+      </div>
+      <div class="j-step">
+        <div class="j-node">🌐</div>
+        <div class="j-label">Visits landing page, reads pricing</div>
+        <div class="j-emotion">Interested but uncertain about cost</div>
+      </div>
+      <div class="j-step active">
+        <div class="j-node">✅</div>
+        <div class="j-label">Signs up for 14-day free trial</div>
+        <div class="j-emotion">Hopeful, low risk</div>
+      </div>
+      <div class="j-step crisis">
+        <div class="j-node">😰</div>
+        <div class="j-label">Setup Sunday morning — nervous it will fail</div>
+        <div class="j-emotion">Anxious, exposed</div>
+      </div>
+      <div class="j-step success">
+        <div class="j-node">✨</div>
+        <div class="j-label">First Amen detected, verse surfaces live</div>
+        <div class="j-emotion">Surprised, delighted, relieved</div>
+      </div>
+      <div class="j-step success">
+        <div class="j-node">🔄</div>
+        <div class="j-label">Reads post-service report, upgrades to Growth plan</div>
+        <div class="j-emotion">Confident, committed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DESIGN IMPLICATIONS -->
+<div class="section">
+  <div class="sec-head">Design implications for SermonIQ</div>
+  <div class="impl-list">
+    <div class="impl-item">
+      <div class="impl-num">01</div>
+      <div class="impl-text"><strong>The live dashboard must be readable at arm's length.</strong> Marcus uses a tablet propped on a lectern, not a laptop at a desk. Minimum 18px body text, large KPI numbers, high contrast. He should be able to read the engagement score in a one-second glance without losing his place in the sermon.</div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-num">02</div>
+      <div class="impl-text"><strong>Setup must be completed before Sunday, not during it.</strong> The Easter crash lives in his memory. Onboarding must be a weekday experience — calm, step-by-step, with a "service readiness check" that confirms everything is working before he walks to the pulpit.</div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-num">03</div>
+      <div class="impl-text"><strong>Live alerts must be glanceable, not readable.</strong> During a sermon Marcus cannot stop to read a notification. Alerts should be a single icon + number — gold pulse for peak engagement, subtle amber for dropping engagement. No text during live mode.</div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-num">04</div>
+      <div class="impl-text"><strong>Verse suggestions must feel spiritually earned, not algorithmically generated.</strong> Marcus will distrust a verse that appears out of context. Each suggestion needs a one-line explanation of why it connects — not just the reference. Wrong suggestions break trust immediately and permanently.</div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-num">05</div>
+      <div class="impl-text"><strong>The post-service report is the emotional payoff.</strong> Marcus replays sermons in his head for days. The analytics report needs to feel like a letter, not a spreadsheet — conversational language, the top 3 moments highlighted first, coaching suggestions framed as observations not instructions.</div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-num">06</div>
+      <div class="impl-text"><strong>Never use the word "data" in the UI.</strong> For Marcus, data is cold and corporate. Use "insights," "moments," "what your congregation responded to." The language of SermonIQ must match the language of ministry, not software.</div>
+    </div>
+    <div class="impl-item">
+      <div class="impl-num">07</div>
+      <div class="impl-text"><strong>The free trial's critical moment is the first successful Amen detection.</strong> If the first Sunday passes without SermonIQ working reliably, Marcus will never open it again. The trial's entire onboarding should funnel toward one goal: ensuring the first service succeeds.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ACCESSIBILITY PERSONAS -->
+<div class="section">
+  <div class="sec-head">Congregation accessibility personas</div>
+  <div style="font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:16px;font-weight:300">Grace Fellowship's 340 members include people with a range of disabilities. SermonIQ captures their voices — their Amens, their responses, their engagement — and therefore has a direct responsibility to serve them, not just the pastor holding the tablet. These four sub-personas represent real members of Marcus's congregation and the specific design decisions their presence demands.</div>
+
+  <!-- 4 ACCESSIBILITY PERSONAS GRID -->
+  <div class="two-col" style="margin-bottom:16px">
+
+    <!-- DEACON HAROLD -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden">
+      <div style="background:#e8f0fc;padding:14px 16px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:white;flex-shrink:0">HW</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink)">Deacon Harold Williams</div>
+            <div style="font-size:10px;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-top:1px">Low Vision · Age 71</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:14px 16px">
+        <div style="font-size:12px;color:var(--ink2);line-height:1.7;margin-bottom:10px">Deacon Harold has been at Grace Fellowship for 38 years and is legally blind in his left eye with significantly reduced central vision in his right. He uses a large-print Bible and sits in the third row. He cannot see a tablet screen from the pew and relies entirely on audio — the pastor's voice, the congregation's responses, and the church PA system.</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:7px">Accessibility needs</div>
+        <div class="pg-item" style="margin-bottom:6px"><div class="pg-dot" style="background:var(--blue)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Screen reader compatibility</strong> — If Harold ever accesses the SermonIQ companion app, every element must have proper ARIA labels and announce state changes audibly</div></div>
+        <div class="pg-item" style="margin-bottom:6px"><div class="pg-dot" style="background:var(--blue)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>High contrast mode</strong> — The gold-on-navy palette needs a high-contrast variant (pure white text on black) toggled in settings, with minimum 7:1 contrast ratio</div></div>
+        <div class="pg-item"><div class="pg-dot" style="background:var(--blue)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Text scaling</strong> — All UI text must remain legible and layouts must not break when system font size is increased to 200%</div></div>
+        <div class="tags" style="margin-top:10px">
+          <span class="tag tag-blue">Screen reader</span>
+          <span class="tag tag-blue">High contrast</span>
+          <span class="tag tag-blue">Text scaling</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SISTER AGNES -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden">
+      <div style="background:#fff0f0;padding:14px 16px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:white;flex-shrink:0">AM</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink)">Sister Agnes Moreau</div>
+            <div style="font-size:10px;color:var(--red);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-top:1px">Deaf / Hard of Hearing · Age 58</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:14px 16px">
+        <div style="font-size:12px;color:var(--ink2);line-height:1.7;margin-bottom:10px">Agnes is a Haitian-born member who lost most of her hearing in her 40s from noise-induced hearing loss. She wears behind-the-ear hearing aids and reads lips when close enough. She relies on the church's sign language interpreter (a volunteer who covers Sunday AM only) and would benefit enormously from real-time sermon captioning she could read on her phone during the service.</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:7px">Accessibility needs</div>
+        <div class="pg-item" style="margin-bottom:6px"><div class="pg-dot" style="background:var(--red)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Live captioning companion</strong> — SermonIQ's real-time transcript should be shareable as a live link Agnes can follow on her phone, updated word by word as the pastor speaks</div></div>
+        <div class="pg-item" style="margin-bottom:6px"><div class="pg-dot" style="background:var(--red)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Visual-only alerts</strong> — All notifications must work without sound. Never rely on audio cues alone for any state change in the app</div></div>
+        <div class="pg-item"><div class="pg-dot" style="background:var(--red)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Captions in post-service report</strong> — Full sermon transcript delivered after service so Agnes can read what she may have missed through the interpreter</div></div>
+        <div class="tags" style="margin-top:10px">
+          <span class="tag" style="background:#fff0f0;color:var(--red);border:1px solid #f5c0c0">Live captions</span>
+          <span class="tag" style="background:#fff0f0;color:var(--red);border:1px solid #f5c0c0">Visual alerts only</span>
+          <span class="tag" style="background:#fff0f0;color:var(--red);border:1px solid #f5c0c0">Companion mode</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINISTER DAVID -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden">
+      <div style="background:#f0fff4;padding:14px 16px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:white;flex-shrink:0">DC</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink)">Minister David Clarke</div>
+            <div style="font-size:10px;color:var(--green);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-top:1px">Motor impairment · Age 44</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:14px 16px">
+        <div style="font-size:12px;color:var(--ink2);line-height:1.7;margin-bottom:10px">David is an associate minister at Grace Fellowship who has limited hand mobility from a construction injury seven years ago. He has full use of his left hand but cannot grip or tap precisely with his right. He uses voice control (Siri) on his iPhone for most tasks and struggles with small touch targets, drag-and-drop interfaces, and anything requiring two-handed input. He will potentially use SermonIQ on his own device to follow the live dashboard during services he assists with.</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:7px">Accessibility needs</div>
+        <div class="pg-item" style="margin-bottom:6px"><div class="pg-dot" style="background:var(--green)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Large touch targets</strong> — All interactive elements must be minimum 48×48px. The circular menu buttons (currently 68px) already comply; form inputs and icon buttons must match</div></div>
+        <div class="pg-item" style="margin-bottom:6px"><div class="pg-dot" style="background:var(--green)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>No drag-and-drop required</strong> — The annual planner calendar must offer tap-based alternatives to any drag interaction for reordering or scheduling services</div></div>
+        <div class="pg-item"><div class="pg-dot" style="background:var(--green)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Voice control compatibility</strong> — All buttons must have visible text labels, not icon-only. Siri and Voice Control can target labeled elements; unlabeled icon buttons are invisible to voice navigation</div></div>
+        <div class="tags" style="margin-top:10px">
+          <span class="tag" style="background:#f0fff4;color:var(--green);border:1px solid #a8d5b8">Large targets</span>
+          <span class="tag" style="background:#f0fff4;color:var(--green);border:1px solid #a8d5b8">Voice control</span>
+          <span class="tag" style="background:#f0fff4;color:var(--green);border:1px solid #a8d5b8">No drag required</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SISTER RUTH -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden">
+      <div style="background:var(--gold-light);padding:14px 16px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:white;flex-shrink:0">RJ</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--ink)">Sister Ruth Johnson</div>
+            <div style="font-size:10px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-top:1px">Cognitive / Early dementia · Age 79</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:14px 16px">
+        <div style="font-size:12px;color:var(--ink2);line-height:1.7;margin-bottom:10px">Ruth has attended Grace Fellowship for over 50 years and is one of the most beloved members of the congregation. She was diagnosed with early-stage Alzheimer's two years ago. She attends every Sunday with her daughter. She participates fully in worship — clapping, calling out Amen, singing — but can become confused by complex information, unexpected changes in environment, or overly stimulating screens. Her voice responses are among the most frequent in the congregation and are central to the SermonIQ data set.</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:7px">Accessibility needs</div>
+        <div class="pg-item" style="margin-bottom:6px"><div class="pg-dot" style="background:var(--gold)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Consent handled by proxy</strong> — Ruth's voice recognition opt-in must support family-managed consent. Her daughter should be able to manage her data settings on her behalf through a guardian mode</div></div>
+        <div class="pg-item" style="margin-bottom:6px"><div class="pg-dot" style="background:var(--gold)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>No flashing or strobing</strong> — The live dashboard's pulsing animations must respect the prefers-reduced-motion system setting. Rapid flashing can trigger confusion or distress in people with cognitive conditions</div></div>
+        <div class="pg-item"><div class="pg-dot" style="background:var(--gold)"></div><div style="font-size:12px;color:var(--ink2);line-height:1.6"><strong>Simple, calm companion mode</strong> — If Ruth ever views a companion screen, it must show one thing at a time — current verse, nothing else. No counters, no meters, no motion</div></div>
+        <div class="tags" style="margin-top:10px">
+          <span class="tag tag-gold">Proxy consent</span>
+          <span class="tag tag-gold">Reduced motion</span>
+          <span class="tag tag-gold">Simplified view</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCESSIBILITY DESIGN IMPLICATIONS -->
+  <div style="margin-top:4px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)">Accessibility design requirements — SermonIQ</div>
+    <div class="impl-list">
+      <div class="impl-item">
+        <div class="impl-num">A1</div>
+        <div class="impl-text"><strong>WCAG 2.1 AA minimum throughout.</strong> Every screen — dashboard, landing page, companion mode, analytics report — must meet Level AA contrast ratios (4.5:1 for body text, 3:1 for large text and UI components). The gold-on-navy palette passes for large text but must be verified at small sizes.</div>
+      </div>
+      <div class="impl-item">
+        <div class="impl-num">A2</div>
+        <div class="impl-text"><strong>Live caption companion link.</strong> During any active service, SermonIQ generates a shareable URL that displays the live transcript word-by-word. Agnes — or any congregation member — opens it on their phone and follows along in real time. No login required. Auto-scrolls to keep pace with the sermon.</div>
+      </div>
+      <div class="impl-item">
+        <div class="impl-num">A3</div>
+        <div class="impl-text"><strong>Respect prefers-reduced-motion.</strong> The rotating rings on the circle menu, the pulsing logo disc, the arc meter animation, and the ripple effects on buttons must all check for the prefers-reduced-motion media query and substitute instant transitions when it is set. Ruth's wellbeing depends on this.</div>
+      </div>
+      <div class="impl-item">
+        <div class="impl-num">A4</div>
+        <div class="impl-text"><strong>Every icon button must have a visible text label.</strong> The circular menu buttons already show Gallery, Pricing, Contact, Content, Dashboard — that's correct. Any future icon-only buttons (close, settings, search) need either a visible label or an aria-label that Voice Control can target. David's Siri navigation relies entirely on this.</div>
+      </div>
+      <div class="impl-item">
+        <div class="impl-num">A5</div>
+        <div class="impl-text"><strong>Keyboard navigable from end to end.</strong> Every interactive element reachable by Tab key in logical order. Focus indicator visible at all times — the current gold-outline focus ring is correct; it must never be suppressed. Modals trap focus and return it on close. Harold's screen reader sessions depend on this entire chain being unbroken.</div>
+      </div>
+      <div class="impl-item">
+        <div class="impl-num">A6</div>
+        <div class="impl-text"><strong>Guardian / proxy consent model.</strong> Congregation voice recognition opt-in must support a "managed on behalf of" setting. A family member, carer, or church administrator can manage consent for members who cannot independently navigate digital consent flows. Data deletion must also be triggerable by the proxy.</div>
+      </div>
+      <div class="impl-item">
+        <div class="impl-num">A7</div>
+        <div class="impl-text"><strong>Simplified companion mode.</strong> A single-view option that shows only the current sermon verse — no counters, no engagement meter, no motion. Designed for congregation members with cognitive disabilities, sensory sensitivities, or simply those who want to follow along without distraction. Accessible from the shared caption link with one tap.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="df-note">persona-v1.1 · SermonIQ · Brooklyn, NY · April 2026 · Includes accessibility personas</div>
+  <div class="df-brand">SermonIQ — Ministry Intelligence</div>
+</div>
+
+</body>
+</html>
